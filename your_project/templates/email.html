@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alumni+Sans+SC:ital,wght@0,100..900;1,100..900&family=Dancing+Script:wght@400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Sevillana&display=swap"
+    rel="stylesheet">
+  <title>Event Booking Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Alumni Sans SC", sans-serif;
+     background: #e0eafc;
+    }
+
+    /*  Navbar Styling */
+    .navbar {
+      background: linear-gradient(to right, #482964, #532e61);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 20px;
+      flex-wrap: wrap;
+    
+      font-size: larger;
+      font-weight: bold;
+        font-family: Lucida Sans Unicode;
+      font-family: "Alumni Sans SC", sans-serif;
+    }
+
+    .navbar .logo {
+      font-size: 30px;
+
+      font-weight: bold;
+      padding: 4px 3px;
+
+      /* mix-blend-mode: darken;*/
+
+    }
+
+    .menu-toggle {
+      font-size: 26px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    .nav-links a:hover {
+      background-color: rgba(255, 255, 255);
+      color: #482964;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        width: 200px;
+        background: rgba(255, 255, 255);
+        border-radius: 10px;
+        padding: 10px 0;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        z-index: 100;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        text-align: center;
+        padding: 12px 0;
+      }
+
+      .nav-links a {
+        color: #482964;
+        font-weight: bold;
+        text-decoration: none;
+        display: block;
+        transition: background 0.2s, color 0.2s;
+        border-radius: 8px;
+        margin: 0 10px;
+      }
+
+      .nav-links a:hover {
+        background-color: #482964;
+        color: white;
+      }
+    }
+
+
+    /* 🌸 Form Styling */
+    .form-container {
+      background: url('/uploads/background3.jpg') no-repeat center center;
+      background-size: cover;
+      color: white;
+      padding: 30px;
+      border-radius: 20px 0 20px 0;
+      box-shadow: 0 0px 10px rgba(255, 255, 255);
+      width: 90%;
+      max-width: 500px;
+      margin: 50px auto;
+      font-family: "Alumni Sans SC", sans-serif;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #482964;
+      border-radius: 5px;
+       font-family: "Alumni Sans SC", sans-serif;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #482964;
+      /* Light grey placeholder */
+      opacity: 1;
+      /* Ensure full visibility */
+    }
+
+    input,
+    textarea,
+    select {
+      color: #482964;
+      /* Typed text color (black) */
+      font-size: 14px;
+      background-color: white;
+    }
+
+    /*Prevent Chrome autofill styles*/
+    input:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px white inset !important;
+      -webkit-text-fill-color: #482964 !important;
+    }
+
+    button {
+      margin-top: 20px;
+      background-color: white;
+      color: #482964;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.3s;
+       font-family: "Alumni Sans SC", sans-serif;
+    }
+
+    button:hover {
+      background-color: #482964;
+      color: white;
+    }
+
+    #status {
+      margin-top: 15px;
+      padding: 12px;
+      font-weight: bold;
+      border-radius: 6px;
+      display: none;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      font-size: 1rem;
+    }
+
+    .success {
+      background-color: #482964;
+      color: white;
+      border: 1px solid #482964;
+    }
+
+    .error {
+      background-color: #482964;
+      color: white;
+      border: 1px solid #482964;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #482964;
+      /* Light grey placeholder */
+      opacity: 1;
+      /* Ensure full visibility */
+       font-family: "Alumni Sans SC", sans-serif;
+    }
+
+    input,
+    textarea,
+    select {
+      color: #482964;
+      /* Typed text color (black) */
+      font-size: 14px;
+    }
+
+
+    /*footer css*/
+    /*footer css starts from here*/
+    .site-footer {
+      /* background:linear-gradient(to right, #f7e5da,#832b00);*/
+      /*background-color: #832b00;*/
+      background: linear-gradient(to right, #482964, #532e61);
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9rem;
+      margin-top: 290px;
+       font-family: "Alumni Sans SC", sans-serif;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .footer-logo img {
+      width: 100px;
+      /* Adjust size as needed */
+    }
+
+    
+
+    .social-media a {
+      margin: 0 5px;
+      color: white;
+      font-size: 1.4rem;
+      /* Adjust the size of social icons */
+    }
+
+    .social-media a:hover {
+      color: #482964;
+    }
+
+    .legal-links {
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+
+    .legal-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    .legal-links a:hover {
+      text-decoration: underline;
+    }
+
+    .copy-right {
+      margin-top: 10px;
+      color: white;
+    }
+
+
+    @media (max-width: 768px) {
+      .contact-details {
+        flex-direction: column;
+      }
+    }
+      #topBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #6a11cb;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 999;
+  }
+  
+#topBtn:hover {
+  background-color: #714c9d;
+  transform: scale(1.1);
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="/uploads/eventology new.png" alt="Eventology Logo"
+        style="height: 70px; vertical-align: middle; margin-right: 10px;" />
+
+    </div>
+    <div class="menu-toggle" id="menuToggle">☰</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="eventology1.html">HOME</a></li>
+      <li><a href="events.html">EVENTS</a></li>
+      <li><a href="hire.html">HIRE</a></li>
+      <li><a href="aboutus.html">ABOUT US</a></li>
+      <li><a href="email.html">CONTACT-US</a></li>
+    </ul>
+  </nav>
+
+  <!-- ✅ Form Section -->
+  <div class="form-container">
+    <h2>Book Your Event</h2>
+  
+
+    <form id="eventForm" enctype="multipart/form-data">
+
+      <label for="name">Your Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name (e.g., John Doe)" required
+        oninvalid="this.setCustomValidity('Please enter your full name.')" oninput="this.setCustomValidity('')" />
+
+      <label for="email">Your Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter a valid email (e.g., john@example.com)" required
+        oninvalid="this.setCustomValidity('Please enter a valid email address.')"
+        oninput="this.setCustomValidity('')" />
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="Enter your phone number (e.g., 9876543210)" required
+        oninvalid="this.setCustomValidity('Please enter your phone number.')" oninput="this.setCustomValidity('')" />
+
+      <label for="eventType">Event Type</label>
+      <select id="eventType" name="eventType" required>
+        <option value="">Select</option>
+        <option value="Wedding">Wedding</option>
+        <option value="Birthday">Birthday</option>
+        <option value="Corporate">Corporate</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="location">Location</label>
+      <input type="text" id="location" name="location" placeholder="Enter the event location" required
+        oninvalid="this.setCustomValidity('Please enter the event location.')" oninput="this.setCustomValidity('')" />
+
+      <label for="date">Event Date</label>
+      <input type="date" id="date" name="date" required />
+
+      <label for="eventTime">Event Time</label>
+      <input type="time" id="eventTime" name="eventTime" required />
+
+      <label for="pickupTime">Pickup Time</label>
+      <input type="time" id="pickupTime" name="pickupTime" required />
+
+      <label for="image">Upload Image</label>
+      <input type="file" id="image" name="image" accept="image/*" required
+        oninvalid="this.setCustomValidity('Please upload an image.')" oninput="this.setCustomValidity('')" />
+
+      <label for="message">Additional Details</label>
+      <textarea id="message" name="message" placeholder="Type your message or question here" required
+        oninvalid="this.setCustomValidity('Please enter your message.')" oninput="this.setCustomValidity('')"
+        rows="4"></textarea>
+
+      <button type="submit">Submit</button>
+      <div id="status"></div>
+
+
+    </form>
+
+  </div>
+
+  <!--footer-->
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <a href="#"><img src="/uploads/eventology new.png" alt="Logo"></a>
+      </div>
+     
+
+      <div class="social-media">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.youtube.com/@boggulaveena1615"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+      <div class="legal-links">
+        <a href="#">Privacy Policy</a> |
+        <a href="#">Terms and Conditions</a> |
+        <a href="#">Cookie Policy</a>
+      </div>
+      <div class="copy-right">
+        © 2024 EVENTOLOGY'S WELLINGTON. All rights reserved.
+      </div>
+    </div>
+  </footer>
+<!-- 🔝 Back to Top Button -->
+<button id="topBtn">&#8679;</button>
+
+  <!-- ✅ JavaScript -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      toggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+      });
+
+      const form = document.getElementById("eventForm");
+      const status = document.getElementById("status");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+
+        fetch("http://localhost:5000/submit", {
+          method: "POST",
+          body: formData,
+        })
+        //fetch("http://127.0.0.1:5000/send-event", {
+  //method: "POST",
+  //headers: { "Content-Type": "application/json" },
+  //body: JSON.stringify(formData),
+//})
+
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              status.textContent = "Successfully submitted!";
+              status.className = "success";
+              status.style.display = "block";
+              form.reset();
+              setTimeout(() => {
+                status.style.display = "none";
+              }, 5000);
+            } else {
+              status.textContent = "Error: " + data.message;
+              status.className = "error";
+              status.style.display = "block";
+            }
+          })
+          .catch((error) => {
+            status.textContent = "Error: " + error;
+            status.className = "error";
+            status.style.display = "block";
+          });
+      });
+    });
+      // Show/hide back to top button
+  const topBtn = document.getElementById("topBtn");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+      topBtn.style.display = "block";
+    } else {
+      topBtn.style.display = "none";
+    }
+  });
+
+  topBtn.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+  </script>
+
+</body>
+
+</html>
+
+
+

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alumni+Sans+SC:ital,wght@0,100..900;1,100..900&family=Dancing+Script:wght@400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Sevillana&display=swap"
+    rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+        font-family: Lucida Sans Unicode;
+       
+      font-family: "Alumni Sans SC", sans-serif;
+      /*background: linear-gradient(to right, #f9f9f9, #e0eafc);*/
+      background: #e0eafc;
+      color: #643180;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar Styles */
+    /*  Navbar Styling */
+    .navbar {
+      background: linear-gradient(to right, #482964, #532e61);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 20px;
+      flex-wrap: wrap;
+      font-family: Lucida Sans Unicode;
+      font-size: larger;
+      font-weight: bold;
+      font-family: "Alumni Sans SC", sans-serif;
+    }
+
+    .navbar .logo {
+      font-size: 30px;
+
+      font-weight: bold;
+      padding: 4px 3px;
+
+      /* mix-blend-mode: darken;*/
+
+    }
+
+    .menu-toggle {
+      font-size: 26px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    .nav-links a:hover {
+      background-color: rgba(255, 255, 255);
+      color: #482964;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        width: 200px;
+        background: rgba(255, 255, 255);
+        border-radius: 10px;
+        padding: 10px 0;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        z-index: 100;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        text-align: center;
+        padding: 12px 0;
+      }
+
+      .nav-links a {
+        color: #482964;
+        font-weight: bold;
+        text-decoration: none;
+        display: block;
+        transition: background 0.2s, color 0.2s;
+        border-radius: 8px;
+        margin: 0 10px;
+      }
+
+      .nav-links a:hover {
+        background-color: #482964;
+        color: white;
+      }
+    }
+    /*above code is for navbar*/
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 80px;
+    }
+
+    .hero img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .hero-text {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      color: #222;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #555;
+    }
+
+    .section {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+      margin-bottom: 80px;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #333;
+      text-align: center;
+    }
+
+    .team {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .team-member {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+      width: 260px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .team-member:hover {
+      transform: translateY(-10px);
+    }
+
+    .team-member img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .team-member h3 {
+      margin: 10px 0 5px;
+      font-size: 20px;
+    }
+
+    .team-member p {
+      font-size: 16px;
+      color: #777;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: #222;
+      color: white;
+    }
+
+    #topBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #6a11cb;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 22px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 36px;
+      }
+    }
+    /* Dropdown Styles */
+.dropdown {
+  position: relative;
+  top: -9px;
+}
+
+.dropbtn {
+  cursor: pointer;
+  display: block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 40px;
+  left: 0;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  min-width: 180px;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.dropdown-content li {
+  text-align: left;
+}
+
+.dropdown-content a {
+  color: #482964;
+  padding: 10px 16px;
+  display: block;
+  text-decoration: none;
+  transition: background 0.5s;
+}
+
+.dropdown-content a:hover {
+  background-color: #7b5c96;
+  color: white;
+}
+
+/* Show dropdown on hover for desktop */
+@media (min-width: 769px) {
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+}
+
+/* Mobile Dropdown - controlled by JS */
+.dropdown.open .dropdown-content {
+  display: block;
+}
+
+
+   /*footer css*/
+    /*footer css starts from here*/
+    .site-footer {
+      /* background:linear-gradient(to right, #f7e5da,#832b00);*/
+      /*background-color: #832b00;*/
+      background: linear-gradient(to right, #482964, #532e61);
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9rem;
+      margin-top: 290px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .footer-logo img {
+      width: 100px;
+      /* Adjust size as needed */
+    }
+
+    
+
+    .social-media a {
+      margin: 0 5px;
+      color: white;
+      font-size: 1.4rem;
+      /* Adjust the size of social icons */
+    }
+
+    .social-media a:hover {
+      color: #482964;
+    }
+
+    .legal-links {
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+
+    .legal-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    .legal-links a:hover {
+      text-decoration: underline;
+    }
+
+    .copy-right {
+      margin-top: 10px;
+      color: white;
+    }
+
+
+    @media (max-width: 768px) {
+      .contact-details {
+        flex-direction: column;
+      }
+    }
+      #topBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #6a11cb;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 999;
+     transition: opacity 0.3s, transform 0.3s;
+ padding: 12px 16px;
+  }
+  #topBtn:hover {
+  background-color: #714c9d;
+  transform: scale(1.1);
+}
+  </style>
+</head>
+<body>
+
+ <!-- ✅ Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="/uploads/eventology new.png" alt="Eventology Logo"
+        style="height: 70px; vertical-align: middle; margin-right: 10px;" />
+
+    </div>
+    <div class="menu-toggle" id="menuToggle">☰</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="eventology1.html">HOME</a></li>
+ <li><a href="events.html">EVENTS</a></li>
+      <li><a href="hire.html">HIRE</a></li>
+      <li><a href="aboutus.html">ABOUT US</a></li>
+      <li><a href="email.html">CONTACT-US</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <section class="hero">
+      <img src="/uploads/WhatsApp Image 2025-07-10 at 12.01.42 PM.jpeg" alt="About Us">
+      <div class="hero-text">
+        <h1>About Us</h1>
+        <p>
+          We are a team of passionate event creators, blending style with strategy to deliver unforgettable moments. Whether it's a cozy celebration or a grand festival, we bring your dreams to life with elegance and joy.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Our Mission</h2>
+      <p style="text-align: center; max-width: 800px; margin: auto;">
+        To transform every event into a beautiful memory — with creativity, dedication, and personalized care.
+      </p>
+      <div style="text-align: center; margin-top: 60px;">
+  <h2>Ready to Plan Something Beautiful?</h2>
+  <a href="mailto:boggulaveena48@gmail.com" style="background: #6a11cb; color: white; padding: 12px 24px; border-radius: 8px; display: inline-block; margin-top: 20px; text-decoration: none;">
+    Contact Us
+  </a>
+    </section>
+
+    <section class="section">
+      <h2>Meet Our Team</h2>
+      <div class="team">
+        <div class="team-member">
+          <img src="/uploads/women.jpg" alt="Team Member">
+          <h3>PRASANNA CHALLURI</h3>
+          <p>Creative Director</p>
+          <p style="margin-top: 8px; font-size: 15px; color: #52317d; display: flex; align-items: center; justify-content: center; gap: 6px;">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="#6a11cb" width="18" height="18" viewBox="0 0 24 24">
+      <path d="M21 16.5v3a2.5 2.5 0 01-2.8 2.5 19.9 19.9 0 01-8.8-3.4 19.3 19.3 0 01-6-6A19.9 19.9 0 013 5.8 2.5 2.5 0 015.5 3h3A1.5 1.5 0 0110 4.5V8a1.5 1.5 0 01-1.3 1.5c-.5.1-.9.2-1.3.3a13.8 13.8 0 005.5 5.5c.1-.4.2-.8.3-1.3A1.5 1.5 0 0116 14h3.5A1.5 1.5 0 0121 15.5z"/>
+    </svg>
+    <a href="tel:+1234567890" style="color: #6a11cb; text-decoration: none;">+1 234 567 890</a>
+  </p>
+        </div>
+        <div class="team-member">
+          <img src="/uploads/men.webp" alt="Team Member">
+          <h3>SUDHAKAR GADDAM</h3>
+          <p>Event Manager</p>
+           <p style="margin-top: 8px; font-size: 15px; color:#52317d; display: flex; align-items: center; justify-content: center; gap: 6px;">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="#6a11cb" width="18" height="18" viewBox="0 0 24 24">
+      <path d="M21 16.5v3a2.5 2.5 0 01-2.8 2.5 19.9 19.9 0 01-8.8-3.4 19.3 19.3 0 01-6-6A19.9 19.9 0 013 5.8 2.5 2.5 0 015.5 3h3A1.5 1.5 0 0110 4.5V8a1.5 1.5 0 01-1.3 1.5c-.5.1-.9.2-1.3.3a13.8 13.8 0 005.5 5.5c.1-.4.2-.8.3-1.3A1.5 1.5 0 0116 14h3.5A1.5 1.5 0 0121 15.5z"/>
+    </svg>
+    <a href="tel:+1234567890" style="color: #6a11cb; text-decoration: none;">+1 234 567 890</a>
+  </p>
+        </div>
+        <div class="team-member">
+          <img src="/uploads/women2.webp" alt="Team Member">
+          <h3>RUDRA GADDAM</h3>
+          <p>Team Member</p>
+           <p style="margin-top: 8px; font-size: 15px; color: #52317d; display: flex; align-items: center; justify-content: center; gap: 6px;">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="#6a11cb" width="18" height="18" viewBox="0 0 24 24">
+      <path d="M21 16.5v3a2.5 2.5 0 01-2.8 2.5 19.9 19.9 0 01-8.8-3.4 19.3 19.3 0 01-6-6A19.9 19.9 0 013 5.8 2.5 2.5 0 015.5 3h3A1.5 1.5 0 0110 4.5V8a1.5 1.5 0 01-1.3 1.5c-.5.1-.9.2-1.3.3a13.8 13.8 0 005.5 5.5c.1-.4.2-.8.3-1.3A1.5 1.5 0 0116 14h3.5A1.5 1.5 0 0121 15.5z"/>
+    </svg>
+    <a href="tel:+1234567890" style="color: #6a11cb; text-decoration: none;">+1 234 567 890</a>
+  </p>
+
+</div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+  
+<a href="https://web.whatsapp.com/" target="_blank"
+   style="position: fixed; bottom: 20px; left: 20px; background: #52317d; color: white; padding: 12px 18px; border-radius: 50px; text-decoration: none;">
+  WhatsApp Us
+</a>
+
+
+
+
+  <!--footer-->
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <a href="#"><img src="/uploads/eventology new.png" alt="Logo"></a>
+      </div>
+     
+
+      <div class="social-media">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.youtube.com/@boggulaveena1615"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+      <div class="legal-links">
+        <a href="#">Privacy Policy</a> |
+        <a href="#">Terms and Conditions</a> |
+        <a href="#">Cookie Policy</a>
+      </div>
+      <div class="copy-right">
+        © 2024 EVENTOLOGY'S WELLINGTON. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+
+  <button id="topBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">&#8679;</button>
+
+  <script>
+    // Scroll Animation
+    const sections = document.querySelectorAll(".section");
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.3 });
+
+    sections.forEach(sec => observer.observe(sec));
+
+    // Show/Hide Top Button
+    const topBtn = document.getElementById("topBtn");
+
+    window.onscroll = function () {
+      if (window.scrollY > 300) {
+        topBtn.style.display = "block";
+      } else {
+        topBtn.style.display = "none";
+      }
+    };
+      // ✅ Navbar toggle fix
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+  // Mobile dropdown toggle for EVENTS
+const dropdown = document.querySelector(".dropdown");
+const dropbtn = dropdown.querySelector(".dropbtn");
+
+dropbtn.addEventListener("click", (e) => {
+  if (window.innerWidth <= 768) {
+    e.preventDefault(); // Prevent link default
+    dropdown.classList.toggle("open");
+  }
+});
+
+  </script>
+</body>
+</html>

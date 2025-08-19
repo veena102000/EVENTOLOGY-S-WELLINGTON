@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>3D cards</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="2ndapp.css"/>
+<style>
+    
+
+
+/* Navbar Styles */
+header {
+    background:linear-gradient(to left, #a56bdb,#47326c);
+}
+
+.navbar {
+
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 1rem;
+color: #f7e5da;
+}
+
+.navbar .logo img {
+height: 60px;
+width: auto;
+
+}
+
+.nav-links {
+list-style: none;
+display: flex;
+margin-left: 200px;
+}
+
+.nav-links li {
+margin: 0 1rem;
+}
+
+.nav-links a {
+color: #f7e5da;
+/* background: linear-gradient(to right,  #f7e5da 0%, #832b00 100%);
+background-clip: text;
+color: transparent;*/
+text-decoration: none;
+font-family:serif ;
+font-weight: bold;
+font-size: large;
+font-size: 1rem;
+transition: color 0.3s;
+}
+
+.nav-links a:hover {
+color: #080707;
+}
+
+.menu-toggle {
+display: none;
+flex-direction: column;
+cursor: pointer;
+} 
+
+.menu-toggle .bar {
+background-color: #f7e5da;
+height: 3px;
+width: 25px;
+margin: 3px 0;
+transition: 0.3s;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+.nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    
+    text-align: center;
+}
+
+.nav-links.active {
+    display: flex;
+}
+
+.nav-links li {
+    margin: 1rem 0;
+}
+
+.menu-toggle {
+    display: flex;
+}
+}
+
+
+
+/* Add these lines to the existing CSS file */
+*{
+margin:0;
+padding: 0;
+box-sizing: border-box;
+}
+body{
+
+cursor:  url("./images/cursor.png") , auto;
+display: grid;
+justify-content: left;
+align-items: left;
+height: 100%;
+width: 100%;
+background:linear-gradient(to right, #f7e5da,#832b00);
+}
+
+.box {
+position: relative;
+width: 250px; /* Adjust as needed */
+height: 70px; /* Adjust as needed */
+padding-top: 170px;
+margin-left: 280px;/*changed this for move the circle to left*/
+transform-style: preserve-3d;
+--rotate-x: 0deg;
+--rotate-y: 0deg;
+transform: rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+transition: transform 0.3s ease;
+}
+
+
+
+
+.box span {
+position: absolute;
+width: 100%;
+height: 100%;
+transform-origin: center;
+
+transform-style: preserve-3d;
+transform: rotateY(calc(var(--i) * 3.8deg)) translateZ(300px) rotateY(90deg);/*this is for midle circle length*/
+}
+
+.box img {
+transition: transform 0.3s ease;
+/*border-radius: 10px;*/
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+.box span img{
+position: absolute;
+object-fit: cover;
+height: 140px;/*images sizes*/
+width: 140px;
+transition: transform 0.5s ease;
+}
+.box span:hover img{
+transform:translateX(-60px) scale(1,1.2);
+
+}
+
+
+
+
+
+
+
+
+/* Enlarged image container styling */
+#enlarged-image-container {
+position: absolute;
+right: 20px;
+top: 50%;
+transform: translateY(-50%);/*this is the right diaplayed img50*/
+width: 300px;/*right side image*/
+height: 300px;
+display: none;
+}
+
+
+#enlarged-image-container img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+/*border-radius: 15px;*/
+}
+/*for image names*/
+#image-name {
+margin-top: 0px;
+margin-bottom: 15px;
+font-size: 16px;
+color: #f7e5da;
+text-align: center;
+}
+/*end*/
+
+@media (max-width: 480px) {/*480*/
+.box {
+    width: 100px; /* Adjust as needed 120*/
+    height: 120px; /* Adjust as needed120 */
+    margin-left: 10px; /* Adjust as needed 10*/
+}
+
+.t {
+    height: 80px; /* Adjust as needed 80*/
+    width: 100px; /* Adjust as needed 100*/
+}
+
+#enlarged-image-container {
+    width: 10px;
+    height: 10px;
+}
+}
+
+/*.clearfix:after{
+content:"";
+display: table;
+clear:both;
+}*/
+
+/*footer css starts from here*/
+.site-footer {
+/* background:linear-gradient(to right, #f7e5da,#832b00);*/
+/*background-color: #832b00;*/
+background:linear-gradient(to right, #832b00,#f7e5da);
+color: white;
+text-align: center;
+padding: 20px 0;
+font-size: 0.9rem;
+margin-top: 290px;
+}
+
+.footer-content {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+.footer-logo img {
+width: 100px; /* Adjust size as needed */
+}
+
+.footer-nav {
+list-style: none;
+padding: 0;
+margin: 20px 0;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.footer-nav li {
+margin: 0 10px;
+}
+
+.footer-nav a {
+color: white;
+text-decoration: none;
+transition: color 0.3s;
+}
+
+.footer-nav a:hover {
+color: #832B00;
+}
+
+.social-media a {
+margin: 0 5px;
+color: white;
+font-size: 1.4rem; /* Adjust the size of social icons */
+}
+
+.social-media a:hover {
+color: #832B00;
+}
+
+.legal-links {
+margin-top: 10px;
+font-size: 0.8rem;
+}
+
+.legal-links a {
+color: white;
+text-decoration: none;
+margin: 0 5px;
+}
+
+.legal-links a:hover {
+text-decoration: underline;
+}
+
+.copy-right {
+margin-top: 10px;
+color: #f7e5da;
+}
+
+
+@media (max-width: 768px) {
+.contact-details {
+   flex-direction: column;
+}
+}
+
+/*you can cancel this */
+   /*fhdhfhsdfhds extras */
+   /* Dropdown container */
+   .nav-links .dropdown {
+     position: relative;
+     
+ }
+ 
+ /* Dropdown menu */
+ .dropdown-menu {
+     display: none;
+     position: absolute;
+     top: 100%;
+     left: 0;
+     background-color: #f7e5da; /* Adjust background color as needed */
+     list-style: none;
+     padding: 0;
+     margin: 0;
+     border-radius: 8px;
+     min-width: 160px; /* Adjust width as needed */
+     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional shadow for better visibility */
+     z-index: 1000;
+ }
+ 
+ /* Dropdown items */
+ .dropdown-menu li {
+     padding: 10px;
+ }
+ 
+ .dropdown-menu li a {
+     color: #832b00; /* Adjust text color as needed */
+     text-decoration: none;
+     display: block;
+ }
+ 
+ /* Show dropdown on hover */
+ .dropdown:hover .dropdown-menu {
+     display: block;
+ }
+ 
+ .dropdown-menu li a:hover {
+     /*background-color: #e4d0c1; *//* Adjust hover background color as needed */
+     color: #832b00;
+     
+     text-decoration: underline;
+ }
+ /*ending*/
+
+
+
+/*services*/
+/*body {
+ font-family: Arial, sans-serif;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ height: 100vh;
+ margin: 0;
+ background-color: #f0f0f0;
+}*/
+
+.gallery-section {
+text-align: center;
+margin-top: 380px;
+}
+
+.section-title {
+font-size: 36px;
+margin-bottom: 20px;
+color: #832B00;
+font-family: Edwardian Script ITC;
+}
+.gallery {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 20px;
+ justify-content: center;
+ margin-top: 80px;
+}
+
+.image-container {
+ position: relative;
+ width: 300px;
+ height: 200px;
+ overflow: hidden;
+}
+
+.image {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ transition: transform 0.5s ease;
+}
+
+.overlay {
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ background-color: rgba(0, 0, 0, 0.5);
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ opacity: 0;
+ transition: opacity 0.5s ease;
+}
+
+.title {
+ color: #f7e5da;
+ font-size: 24px;
+ text-align: center;
+}
+
+.image-container:hover .image {
+ transform: scale(1.1);
+}
+
+.image-container:hover .overlay {
+ opacity: 1;
+}
+
+/*before and after transition*/
+
+* {box-sizing: border-box;}
+
+.img-comp-container {
+position: relative;
+height: 200px; /*should be the same height as the images*/
+}
+
+.img-comp-img {
+position: absolute;
+width: auto;
+height: auto;
+overflow: hidden;
+}
+
+/*.img-comp-img img {
+display: block;
+vertical-align: center;
+}
+*/
+.img-comp-slider {
+position: absolute;
+z-index: 9;
+cursor: ew-resize;
+/*set the appearance of the slider:*/
+width: 40px;
+height: 40px;
+background-color: #2196F3;
+opacity: 0.7;
+border-radius: 50%;
+}
+
+/* Hero Section with Video Background */
+.hero {
+position: relative;
+width: 100%;
+height: 10 0vh;
+overflow: hidden;
+}
+
+#heroVideo {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+
+
+
+/*video css*/
+/*fieldset{
+width:300px;
+border:1px solid #832b00;
+border-radius:25px;
+margin:auto;
+text-align:center;
+}
+legend{
+font-size:40px;
+color:#832b00;
+font-family:'Brush Script MT';
+}
+.video-container {
+width: 200%;
+max-width: 220px;
+margin-left: 30px;
+box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+border-radius: 10px;
+overflow: hidden;
+margin-top: 30px;
+margin-bottom: 30px;
+background-color: green;
+
+
+}
+
+video {*/
+/* width: 100%;*/
+
+/* height: 400px;
+display: block;
+background-color: purple;
+}
+.intro{
+background-color: #2196F3;
+margin-left: 200px;
+}*/
+</style>
+    </head>
+
+    <body>
+      
+        <header>
+            <nav class="navbar">
+                <div class="logo">
+                   <!--<img src="./images/eventology.png" alt="logo"/>
+                     <img src="{{url_for('static',filename='images/dec1.jpg')}}"alt="Eventology Lmogo">-->
+<img src="/your_project/static/eventology.png" alt="logo"/>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="events(p).html">Home</a></li>
+                   <!-- <li><a href="events.html">Events</a></li>-->
+                    <li class="dropdown">
+                        <a href="decor4.html">Events</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="birthdays.html">Birthday </a></li>
+                            <li><a href="wedding.html">Wedding</a></li>
+                            <li><a href="genderreveal.html">Gender Reveal</a></li>
+                            <li><a href="babyshower.html">Baby Shower</a></li>
+                            <li><a href="events.html">All Services</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="Hire.html">Hire</a></li>
+                    <li><a href="about-us.html">About-us</a></li>
+                    
+                    <li><a href="email.html">Contact-Us</a></li>
+                </ul>
+                <!--<div class="header"> </div>
+                <button class="cart-button" onclick="toggleCart()"><i class="fas fa-shopping-cart"></i> (<span id="cart-count">0</span>)</button>-->
+                     
+                <div class="menu-toggle" id="menu-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </header>
+        
+        <div class ="box" id="box">
+            <span style="--i:1"><img class="t" src="/your_project/static/dec1.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:2"><img class="t" src="/your_project/static/5th birthday-2.webp"  alt="Image 2" data-name="Image 2 Name"/></span>
+            <span style="--i:3"><img class="t" src="/your_project/static/5th birthday.webp"  alt="Image 3" data-name="Image 3 Name"/></span>
+            <span style="--i:4"><img class="t" src="/your_project/static/5thbrdy-3.webp"  alt="Image 4" data-name="Image 4 Name"/></span>
+            <span style="--i:5"><img class="t" src="/your_project/static/baby shower-1.webp"  alt="Image 1" data-name="Image 5 Name"/></span>
+            <span style="--i:6"><img class="t" src="/your_project/static/birthday-5.webp"  alt="Image 1" data-name="Image 6 Name"/></span>
+            <span style="--i:7"><img class="t" src="/your_project/static/birthday.webp"  alt="Image 1" data-name="Image 7 Name"/></span>
+            <span style="--i:8"><img class="t" src="/your_project/static/brtdy-2.webp"  alt="Image 1" data-name="Image 8 Name"/></span>
+            <span style="--i:9"><img class="t" src="/your_project/static/brthday-4.webp"  alt="Image 1" data-name="Image 9 Name"/></span>
+            <span style="--i:10"><img class="t" src="/your_project/static/centerpiece.webp"  alt="Image 1" data-name="Image 10 Name"/></span>
+            <span style="--i:11"><img class="t" src="/your_project/static/chairs.webp"  alt="Image 1" data-name="Image 11 Name"/></span>
+            <span style="--i:12"><img class="t" src="/your_project/static/dec1.jpg"  alt="Image 1" data-name="Image 12 Name"/></span>
+            <span style="--i:13"><img class="t" src="/your_project/static/dec3.jpg"  alt="Image 1" data-name="Image 13 Name"/></span>
+            <span style="--i:14"><img class="t" src="/your_project/static/dec4.jpg"  alt="Image 1" data-name="Image 14 Name"/></span>
+            <span style="--i:15"><img class="t" src="/your_project/static/dec2.jpg"  alt="Image 1" data-name="Image 15 Name"/></span>
+            <span style="--i:16"><img class="t" src="/your_project/static/jungle.webp  alt="Image 1" data-name="Image 16 Name"/></span>
+            <span style="--i:17"><img class="t" src="./images/babyshower-1.jpeg"  alt="Image 1" data-name="Image 17 Name"/></span>
+            <span style="--i:18"><img class="t" src="./images/birthday-1.jpeg"  alt="Image 1" data-name="Image 18 Name"/></span>
+            <span style="--i:19"><img class="t" src="./images/birthday-6.jpeg"  alt="Image 1" data-name="Image 19 Name"/></span>
+            <span style="--i:20"><img class="t" src="./images/birthday.jpeg"  alt="Image 1" data-name="Image 20 Name"/></span>
+            <span style="--i:21"><img class="t" src="./images/attarct.jpeg"  alt="Image 1" data-name="Image 21 Name"/></span>
+            <span style="--i:22"><img class="t" src="./images/baby shower-1.jpeg"  alt="Image 1" data-name="Image 22 Name"/></span>
+            <span style="--i:23"><img class="t" src="./images/baby shower-2.jpeg"  alt="Image 1" data-name="Image 21 Name"/></span>
+            <span style="--i:24"><img class="t" src="./images/baby-4.jpeg"  alt="Image 1" data-name="Image 21 Name"/></span>
+            <span style="--i:25"><img class="t" src="./images/baby2.jpeg"  alt="Image 1" data-name="Image 21 Name"/></span>
+            <span style="--i:26"><img class="t" src="./images/babyg.jpg"  alt="Image 1" data-name="Image 21 Name"/></span>
+            <span style="--i:27"><img class="t" src="./images/babyshower-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:28"><img class="t" src="./images/birthday-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:29"><img class="t" src="./images/birthday-6.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:30"><img class="t" src="./images/birthday.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:31"><img class="t" src="./images/attarct.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:32"><img class="t" src="./images/baby shower-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:33"><img class="t" src="./images/baby shower-2.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:34"><img class="t" src="./images/baby-4.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:35"><img class="t" src="./images/baby2.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:36"><img class="t" src="./images/babyg.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:37"><img class="t" src="./images/babyshower-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:38"><img class="t" src="./images/birthday-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:39"><img class="t" src="./images/birthday-6.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:40"><img class="t" src="./images/birthday.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:41"><img class="t" src="./images/attarct.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:42"><img class="t" src="./images/baby shower-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:43"><img class="t" src="./images/baby shower-2.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:44"><img class="t" src="./images/baby-4.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:45"><img class="t" src="./images/baby2.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:46"><img class="t" src="./images/babyg.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:47"><img class="t" src="./images/babyshower-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:48"><img class="t" src="./images/birthday-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:49"><img class="t" src="./images/birthday-6.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:50"><img class="t" src="./images/birthday.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:51"><img class="t" src="./images/attarct.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:52"><img class="t" src="./images/baby shower-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:53"><img class="t" src="./images/baby shower-2.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:54"><img class="t" src="./images/baby-4.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:55"><img class="t" src="./images/baby2.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:56"><img class="t" src="./images/babyg.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:57"><img class="t" src="./images/babyshower-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:58"><img class="t" src="./images/birthday-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:59"><img class="t" src="./images/baby shower-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:60"><img class="t" src="./images/birthday-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:61"><img class="t" src="./images/attarct.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:62"><img class="t" src="./images/birthday-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:63"><img class="t" src="./images/birthday-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:64"><img class="t" src="./images/baby2.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:65"><img class="t" src="./images/baby-4.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:66"><img class="t" src="./images/birthday-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:67"><img class="t" src="./images/baby-4.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:68"><img class="t" src="./images/babyg.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:69"><img class="t" src="./images/baby-4.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:70"><img class="t" src="./images/babyshower-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:71"><img class="t" src="./images/attarct.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:72"><img class="t" src="./images/baby shower-2.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:73"><img class="t" src="./images/birthday-6.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:74"><img class="t" src="./images/baby shower-2.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:75"><img class="t" src="./images/baby shower-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:76"><img class="t" src="./images/babyg.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:77"><img class="t" src="./images/baby2.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:78"><img class="t" src="./images/babyshower-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:79"><img class="t" src="./images/birthday-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:80"><img class="t" src="./images/birthday-6.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:81"><img class="t" src="./images/attarct.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:82"><img class="t" src="./images/baby shower-2.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:83"><img class="t" src="./images/birthday-6.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:84"><img class="t" src="./images/baby shower-2.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:85"><img class="t" src="./images/baby shower-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:86"><img class="t" src="./images/babyg.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:87"><img class="t" src="./images/baby2.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:88"><img class="t" src="./images/babyshower-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:89"><img class="t" src="./images/birthday-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:90"><img class="t" src="./images/birthday-6.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:91"><img class="t" src="./images/attarct.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:92"><img class="t" src="./images/baby shower-2.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:93"><img class="t" src="./images/birthday-6.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:94"><img class="t" src="./images/baby shower-2.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:95"><img class="t" src="./images/baby shower-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:96"><img class="t" src="./images/babyg.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:97"><img class="t" src="./images/baby2.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:98"><img class="t" src="./images/babyshower-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:99"><img class="t" src="./images/birthday-1.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:100"><img class="t" src="/your_project/static/wlcm brd.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:101"><img class="t" src="/your_project/static/wlcm brd-2.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:102"><img class="t" src="/your_project/static/stage.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:103"><img class="t" src="/your_project/static/marriage.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:104"><img class="t" src="/your_project/static/jungle.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:105"><img class="t" src="/your_project/static/dec4.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:106"><img class="t" src="/your_project/static/dec3.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:107"><img class="t" src="/your_project/static/dec2.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:108"><img class="t" src="/your_project/static/dec1.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:109"><img class="t" src="/your_project/static/chairs.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:110"><img class="t" src="/your_project/static/centerpiece.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+        </div>
+       
+        <div id="enlarged-image-container">
+            <div id="image-name"></div><!--for image names-->
+            <img id="enlarged-image" src="" alt="Enlarged Image">
+        </div>
+
+      <!--services-->
+      
+      <div class="gallery-section">
+        <h1 class="section-title">OUR SERVICES</h1>
+      <div class="gallery">
+        <div class="image-container">
+            <img src="./images/birthday-1.jpeg" alt="Image 1" class="image">
+            <div class="overlay">
+                <h2 class="title">Birthday Decors</h2>
+            </div>
+        </div>
+        <div class="image-container">
+            <img src="./images/wedding-a.jpeg" alt="Image 2" class="image">
+            <div class="overlay">
+                <h2 class="title">Wedding Decors</h2>
+            </div>
+        </div>
+        <div class="image-container">
+            <img src="./images/baby shower-2.jpeg" alt="Image 3" class="image">
+            <div class="overlay">
+                <h2 class="title">Gender Reveal</h2>
+            </div>
+        </div>
+        <div class="image-container">
+            <img src="./images/birthday-d.jpeg" alt="Image 4" class="image">
+            <div class="overlay">
+                <h2 class="title">Baby Shower</h2>
+            </div>
+        </div>
+        <div class="image-container">
+            <img src="./images/jungle-1.jpg" alt="Image 5" class="image">
+            <div class="overlay">
+                <h2 class="title">Proposals</h2>
+            </div>
+        </div>
+        <div class="image-container">
+            <img src="./images/proposal.jpeg" alt="Image 6" class="image">
+            <div class="overlay">
+                <h2 class="title">Any Type of Events</h2>
+            </div>
+        </div>
+    </div>
+</div> 
+
+<div class="hero">
+    <video autoplay muted loop id="heroVideo">
+      <source src="./images/video-2.mp4" type="video/mp4">
+    </video>
+    </div>
+<!--before and after transition
+<div class="img-comp-container">
+    <div class="img-comp-img">
+      <img src="./images/baby shower-2.jpeg" width="300" height="200">
+    </div>
+    <div class="img-comp-img img-comp-overlay">
+      <img src="./images/baby shower-1.jpeg" width="300" height="200">
+    </div>
+  </div>-->
+
+ <!-- <div class="side-image">
+    <div class="side-image2">
+        <img src="/images/"/>
+    </div>
+  </div>-->
+  <!--<fieldset>
+    <legend>OUR WORK</legend>
+
+  
+  <div class="video-container">
+  <video controls>
+    <source src="/images/video-2.mp4" type="video/mp4"  >
+    
+    </video>
+    <div class="intro">
+        hello people
+    </div>
+</fieldset>
+</div>-->
+
+  
+<!--footer-->
+       
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="#"><img src="./images/lego.png" alt="Logo"></a>
+                </div>
+                <ul class="footer-nav">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+                <div class="social-media">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.youtube.com/@boggulaveena1615"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <div class="legal-links">
+                    <a href="#">Privacy Policy</a> |
+                    <a href="#">Terms and Conditions</a> |
+                    <a href="#">Cookie Policy</a>
+                </div>
+                <div class="copy-right">
+                    © 2024 EVENTOLOGY'S WELLINGTON. All rights reserved.
+                </div>
+            </div>
+        </footer>
+        
+        
+
+
+<script>
+    /*above js code is without names ,below one is with code*/
+
+const box = document.getElementById('box');
+const enlargedImageContainer = document.getElementById('enlarged-image-container');
+const enlargedImage = document.getElementById('enlarged-image');
+const imageName = document.getElementById('image-name'); // Added for displaying the image name
+let isDragging = false;
+let startX, startY, startRotationX, startRotationY;
+let lastMoveTime = 0;
+
+// Debounce function to limit the rate of execution
+function debounce(fn, delay) {
+    return function(...args) {
+        const now = Date.now();
+        if (now - lastMoveTime > delay) {
+            fn(...args);
+            lastMoveTime = now;
+        }
+    };
+}
+
+// Handle rotation on mouse/touch events
+function handleMove(e) {
+    if (isDragging) {
+        const clientX = e.clientX || e.touches[0].clientX;
+        const clientY = e.clientY || e.touches[0].clientY;
+        const deltaX = clientX - startX;
+        const deltaY = clientY - startY;
+        const rotationX = startRotationX - deltaY / 2;
+        const rotationY = startRotationY + deltaX / 2;
+        box.style.setProperty('--rotate-x', rotationX + 'deg');
+        box.style.setProperty('--rotate-y', rotationY + 'deg');
+        box.style.transform = `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
+    }
+}
+
+// Mouse down/touch start event for initiating drag
+function startDrag(e) {
+    isDragging = true;
+    startX = e.clientX || e.touches[0].clientX;
+    startY = e.clientY || e.touches[0].clientY;
+    startRotationX = parseFloat(getComputedStyle(box).getPropertyValue('--rotate-x')) || 0;
+    startRotationY = parseFloat(getComputedStyle(box).getPropertyValue('--rotate-y')) || 0;
+}
+
+// Mouse up/touch end event to stop drag
+function stopDrag() {
+    isDragging = false;
+}
+
+// Event delegation for hover effect on images
+function handleHover(e) {
+    const span = e.target.closest('span');
+    if (span) {
+        const img = span.querySelector('img');
+        const name = img.getAttribute('data-name') || 'No Name'; // Get image name from data-name attribute
+        if (img) {
+            enlargedImage.src = img.src;  // Set the enlarged image source to the hovered image source
+            imageName.textContent = name;  // Set the image name
+            enlargedImageContainer.style.display = 'block';  // Show the enlarged image container
+            box.style.animationPlayState = 'paused';  // Pause the rotation when hovered
+        }
+    }
+}
+
+// Mouse out/touch leave event for ending hover effect
+function handleMouseOut(e) {
+    const span = e.target.closest('span');
+    if (span) {
+        enlargedImageContainer.style.display = 'none';  // Hide the enlarged image container
+        box.style.animationPlayState = 'running';  // Resume the rotation when mouse leaves
+    }
+}
+
+// Adding event listeners for mouse and touch events
+box.addEventListener('mousedown', startDrag);
+box.addEventListener('touchstart', startDrag);
+
+document.addEventListener('mousemove', debounce(handleMove, 10));
+document.addEventListener('touchmove', debounce(handleMove, 10));
+
+document.addEventListener('mouseup', stopDrag);
+document.addEventListener('touchend', stopDrag);
+
+box.addEventListener('mouseover', handleHover);
+box.addEventListener('mouseout', handleMouseOut);
+//footer
+document.addEventListener('DOMContentLoaded', function () {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    menuToggle.onclick = function () {
+        navLinks.classList.toggle('active');
+    };
+});
+//javascript for python
+const formData = {
+    name: document.getElementById('name').value,
+    event_type: document.getElementById('event_type').value,
+    event_time: document.getElementById('event_time').value,
+};
+
+fetch('http://127.0.0.1:5000/contact', {
+    method: 'POST',
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(formData),
+    //md headers: { 'Content-Type': 'application/json' },
+   //md body: JSON.stringify(formData),
+   //body:new FormData(document.getElementById('contactForm'))
+})
+const fromData=new FormData(document.getElementById("contactForm"));
+fetch("http://127.0.0.1:5000/send_email",{
+    method:"Post",
+    body:formData,
+})
+.then(response => response.json())
+//md .then(data => alert(data.message))
+.then(data=> console.log(data))
+.catch(error => console.error('Error:', error));
+//ending of python code and starting cide
+document.getElementById("contactForm").addEventListener("submit", async function(event) {
+    event.preventDefault(); // Prevent page reload
+
+    document.addEventListener("DOMContentLoaded",function(){
+        document.getElementById("contactForm").addEventListenert("submit", async function(event){
+
+        });
+    })
+    // Collect form data
+    const formData = new FormData(event.target);
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+        // Send data to Flask backend
+        const response = await fetch("http://127.0.0.1:5000/send_email", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+        });
+
+        // Handle response
+        const result = await response.json();
+        alert(result.message);  // Show success/error response
+
+        // Reset the form after submission
+        event.target.reset();
+
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Failed to send the email. Please try again.");
+    }
+});
+
+
+</script>
+   
+
+    </body>
+</html>
+

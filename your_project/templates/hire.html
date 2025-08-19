@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="your-icon-path.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alumni+Sans+SC:ital,wght@0,100..900;1,100..900&family=Dancing+Script:wght@400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Sevillana&display=swap"
+    rel="stylesheet">
+  <title>Multi-Product Cart</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Alumni Sans SC", sans-serif;
+      background: #e0eafc;
+    }
+
+    /*  Navbar Styling */
+    .navbar {
+      background: linear-gradient(to right, #482964, #532e61);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 20px;
+      flex-wrap: wrap;
+      font-family: Lucida Sans Unicode;
+      font-size: larger;
+      font-weight: bold;
+      font-family: "Alumni Sans SC", sans-serif;
+    }
+
+    .navbar .logo {
+      font-size: 30px;
+
+      font-weight: bold;
+      padding: 4px 3px;
+
+      /* mix-blend-mode: darken;*/
+
+    }
+
+    .menu-toggle {
+      font-size: 26px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    .nav-links a:hover {
+      background-color: rgba(255, 255, 255);
+      color: #482964;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        width: 200px;
+        background: rgba(255, 255, 255);
+        border-radius: 10px;
+        padding: 10px 0;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        z-index: 100;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        text-align: center;
+        padding: 12px 0;
+      }
+
+      .nav-links a {
+        color: #482964;
+        font-weight: bold;
+        text-decoration: none;
+        display: block;
+        transition: background 0.2s, color 0.2s;
+        border-radius: 8px;
+        margin: 0 10px;
+      }
+
+      .nav-links a:hover {
+        background-color: #482964;
+        color: white;
+      }
+    }
+
+    /*  body { font-family: Arial, sans-serif; margin: 20px; }*/
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .product {
+      width: 250px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(62, 26, 81, 0.1);
+    }
+
+    .product img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .product img:hover {
+      transform: scale(1.05);
+    }
+
+    .product-name {
+      font-size: 1.1em;
+      margin: 10px 0;
+      color: #482964;
+    }
+
+    .product-price {
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #482964;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      background: #482964;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: "Alumni Sans SC", sans-serif;
+    }
+
+    .btn:disabled {
+      background: rgb(105, 109, 106);
+    }
+
+    .cart-summary {
+      margin-top: 30px;
+      color: #482964;
+    }
+
+
+    #modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(75, 37, 102, 0.6);
+      align-items: center;
+      justify-content: center;
+    }
+
+    #modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 500px;
+    }
+
+    #modal-content button {
+      margin-top: 20px;
+    }
+
+    /*footer css*/
+    /*footer css starts from here*/
+    .site-footer {
+      /* background:linear-gradient(to right, #f7e5da,#832b00);*/
+      /*background-color: #832b00;*/
+      background: linear-gradient(to right, #482964, #532e61);
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9rem;
+      margin-top: 290px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .footer-logo img {
+      width: 100px;
+      /* Adjust size as needed */
+    }
+
+
+
+
+    .social-media a {
+      margin: 0 5px;
+      color: white;
+      font-size: 1.4rem;
+      /* Adjust the size of social icons */
+    }
+
+    .social-media a:hover {
+      color: #482964;
+    }
+
+    .legal-links {
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+
+    .legal-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    .legal-links a:hover {
+      text-decoration: underline;
+    }
+
+    .copy-right {
+      margin-top: 10px;
+      color: white;
+    }
+
+
+    @media (max-width: 768px) {
+      .contact-details {
+        flex-direction: column;
+      }
+    }
+
+    #topBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #6a11cb;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 20px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      z-index: 999;
+      transition: opacity 0.3s, transform 0.3s;
+      padding: 12px 16px;
+    }
+
+    #topBtn:hover {
+      background-color: #714c9d;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="/uploads/eventology new.png" alt="Eventology Logo"
+        style="height: 70px; vertical-align: middle; margin-right: 10px;" />
+
+    </div>
+    <div class="menu-toggle" id="menuToggle">☰</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="eventology1.html">HOME</a></li>
+      <li><a href="events.html">EVENTS</a></li>
+      <li><a href="hire.html">HIRE</a></li>
+      <li><a href="aboutus.html">ABOUT US</a></li>
+      <li><a href="email.html">CONTACT-US</a></li>
+    </ul>
+  </nav>
+
+
+  <div class="products">
+    <div class="product" data-name="Balloon Arch" data-price="120"
+      data-description="A stunning balloon arch for events.">
+      <img src="/uploads/round plints.avif" alt="Balloon Arch" />
+      <div class="product-name">Balloon Arch</div>
+      <div class="product-price">Price: $120</div>
+      <button class="btn add-to-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Floral Backdrop" data-price="200"
+      data-description="Beautiful floral backdrop for photos.">
+      <img src="/uploads/brdy8.webp" alt="Floral Backdrop" />
+      <div class="product-name">Floral Backdrop</div>
+      <div class="product-price">Price: $200</div>
+      <button class="btn add-to-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product" data-name="LED Lights" data-price="80" data-description="Vibrant LED lighting for any party.">
+      <img src="/uploads/wlcm_brd.webp" alt="LED Lights" />
+      <div class="product-name">LED Lights</div>
+      <div class="product-price">Price: $80</div>
+      <button class="btn add-to-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Table Centerpiece" data-price="50"
+      data-description="Elegant centerpiece decoration.">
+      <img src="/uploads/cp4.webp" alt="Centerpiece" />
+      <div class="product-name">Table Centerpiece</div>
+      <div class="product-price">Price: $50</div>
+      <button class="btn add-to-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Table Centerpiece" data-price="50"
+      data-description="Elegant centerpiece decoration.">
+      <img src="/uploads/centerpiece.webp" alt="Centerpiece" />
+      <div class="product-name">Table Centerpiece</div>
+      <div class="product-price">Price: $50</div>
+      <button class="btn add-to-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Table Centerpiece" data-price="50"
+      data-description="Elegant centerpiece decoration.">
+      <img src="/uploads/cp1.webp" alt="Centerpiece" />
+      <div class="product-name">Table Centerpiece</div>
+      <div class="product-price">Price: $50</div>
+      <button class="btn add-to-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Table Centerpiece" data-price="50"
+      data-description="Elegant centerpiece decoration.">
+      <img src="/uploads/cp2.webp" alt="Centerpiece" />
+      <div class="product-name">Table Centerpiece</div>
+      <div class="product-price">Price: $50</div>
+      <button class="btn add-to-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Table Centerpiece" data-price="50"
+      data-description="Elegant centerpiece decoration.">
+      <img src="/uploads/cp5.webp" alt="Centerpiece" />
+      <div class="product-name">Table Centerpiece</div>
+      <div class="product-price">Price: $50</div>
+      <button class="btn add-to-cart-btn">Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="cart-summary">
+    <h3>Cart Summary</h3>
+    <div id="cartItems" style="white-space: pre-line;"></div>
+    <div id="totalPrice"></div>
+    <form id="checkoutForm" style="margin-top: 20px;">
+      <input type="hidden" name="cartSummary" id="cartSummaryInput" />
+
+      <div style="margin-bottom: 10px;">
+        <label for="customerName">Customer Name:</label><br />
+        <input type="text" id="customerName" name="customerName" required />
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <label for="customerPhone">Customer Phone:</label><br />
+        <input type="tel" id="customerPhone" name="customerPhone" required />
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <label for="hireDate">Hire Date:</label><br />
+        <input type="date" id="hireDate" name="hireDate" required />
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <label for="returnDate">Return Date:</label><br />
+        <input type="date" id="returnDate" name="returnDate" required />
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <label for="customerAddress">Customer Address:</label><br />
+        <textarea id="customerAddress" name="customerAddress" rows="3" style="width: 100%;" required></textarea>
+      </div>
+
+      <button class="btn" type="submit" id="submitBtn" disabled>Submit Order</button>
+    </form>
+  </div>
+
+  <div id="modal">
+    <div id="modal-content">
+      <h2>Product Description</h2>
+      <p id="modal-description"></p>
+      <button class="btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+
+  <!--footer-->
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <a href="#"><img src="/uploads/eventology new.png" alt="Logo"></a>
+      </div>
+
+      <div class="social-media">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.youtube.com/@boggulaveena1615"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+      <div class="legal-links">
+        <a href="#">Privacy Policy</a> |
+        <a href="#">Terms and Conditions</a> |
+        <a href="#">Cookie Policy</a>
+      </div>
+      <div class="copy-right">
+        © 2024 EVENTOLOGY'S WELLINGTON. All rights reserved.
+      </div>
+    </div>
+    <!-- 🔝 Back to Top Button -->
+    <button id="topBtn">&#8679;</button>
+    <script>
+      const cart = [];
+      const cartItemsDiv = document.getElementById('cartItems');
+      const totalPriceDiv = document.getElementById('totalPrice');
+      const checkoutForm = document.getElementById('checkoutForm');
+      const cartSummaryInput = document.getElementById('cartSummaryInput');
+      const submitBtn = document.getElementById('submitBtn');
+      const modal = document.getElementById('modal');
+      const modalDescription = document.getElementById('modal-description');
+
+      document.querySelectorAll('.product img').forEach(img => {
+        img.addEventListener('click', (e) => {
+          const product = e.target.closest('.product');
+          const desc = product.dataset.description;
+          modalDescription.textContent = desc;
+          modal.style.display = 'flex';
+        });
+      });
+
+      function closeModal() {
+        modal.style.display = 'none';
+      }
+
+      document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+        button.addEventListener('click', (e) => {
+          const product = e.target.closest('.product');
+          const name = product.dataset.name;
+          const price = parseFloat(product.dataset.price);
+          cart.push({ name, price });
+          updateCart();
+        });
+      });
+
+      function updateCart() {
+        let html = '';
+        let total = 0;
+        cart.forEach((item, index) => {
+          html += `${index + 1}. ${item.name} - $${item.price}\n`;
+          total += item.price;
+        });
+        cartItemsDiv.innerHTML = html;
+        totalPriceDiv.innerHTML = `<strong>TOTAL: $${total}</strong>`;
+        cartSummaryInput.value = html + '\nTotal: $' + total;
+        submitBtn.disabled = cart.length === 0;
+      }
+
+      checkoutForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        try {
+          const formData = new FormData(checkoutForm);
+          const response = await fetch('http://127.0.0.1:5000/submit', {
+            method: 'POST',
+            body: formData
+          });
+
+
+          const result = await response.json();
+          // alert(result.message || "Empty response from server.");
+          if (result.message) {
+            alert(result.message);
+          } else {
+            alert("Something went wrong. Please try again.");
+          }
+
+        } catch (error) {
+          alert("Failed to submit order: " + error);
+        } finally {
+          submitBtn.disabled = false;
+          cart.length = 0;
+          updateCart();
+          checkoutForm.reset();
+        }
+      });
+      // ✅ Navbar toggle fix
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+      });
+      // Show/hide back to top button
+      const topBtn = document.getElementById("topBtn");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) {
+          topBtn.style.display = "block";
+        } else {
+          topBtn.style.display = "none";
+        }
+      });
+
+      topBtn.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Event Categories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: 'Open Sans', sans-serif;
+      background: #f9f9ff;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #482964;
+      padding: 12px 20px;
+      z-index: 999;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    .navbar a:hover {
+      background: white;
+      color: #482964;
+    }
+
+    section {
+      padding: 100px 20px 60px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    section h2 {
+      font-size: 36px;
+      color: #482964;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .event-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      width: 280px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 16px;
+    }
+
+    .card-content h3 {
+      margin: 0;
+      color: #4a226e;
+      font-size: 20px;
+    }
+
+    .card-content p {
+      font-size: 14px;
+      color: #555;
+      margin-top: 8px;
+    }
+
+    .card button {
+      display: inline-block;
+      margin-top: 12px;
+      background: #e74c3c;
+      color: white;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        width: 90%;
+      }
+    }
+
+    .upload-controls {
+      text-align: center;
+      margin-bottom: 30px;
+      display: none;
+    }
+
+    .upload-controls input,
+    .upload-controls select {
+      padding: 8px;
+      margin: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .upload-controls button {
+      padding: 8px 16px;
+      background: #6a11cb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .login-btn {
+      text-align: center;
+      margin-top: 120px;
+    }
+
+    .login-btn button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #482964;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Navigation -->
+  <nav class="navbar">
+    <a href="#birthdays">Birthdays</a>
+    <a href="#weddings">Weddings</a>
+    <a href="#corporate">Corporate</a>
+    <a href="#babyshower">Baby Shower</a>
+    <a href="#housewarming">Housewarming</a>
+  </nav>
+
+  <!-- ✅ Login as Manager -->
+  <div class="login-btn">
+    <button onclick="loginManager()">Manager Login</button>
+  </div>
+
+  <!-- ✅ Upload Section -->
+  <section id="custom-gallery">
+    <h2>Add Images to Event Folders</h2>
+    <div class="upload-controls" id="uploadControls">
+      <select id="categorySelect">
+        <option value="birthdays">Birthday</option>
+        <option value="weddings">Wedding</option>
+        <option value="corporate">Corporate</option>
+        <option value="babyshower">Baby Shower</option>
+        <option value="housewarming">Housewarming</option>
+      </select>
+      <input type="text" id="eventTitle" placeholder="Image Title" />
+      <input type="text" id="eventDescription" placeholder="Short Description" />
+      <input type="file" id="imageInput" accept="image/*" />
+      <button onclick="addImageCard()">Add Image</button>
+    </div>
+  </section>
+
+  <!-- ✅ Sections for each Event -->
+  <section id="birthdays">
+    <h2>Birthday Celebrations</h2>
+    <div class="event-grid"></div>
+  </section>
+
+  <section id="weddings">
+    <h2>Weddings</h2>
+    <div class="event-grid"></div>
+  </section>
+
+  <section id="corporate">
+    <h2>Corporate Events</h2>
+    <div class="event-grid"></div>
+  </section>
+
+  <section id="babyshower">
+    <h2>Baby Showers</h2>
+    <div class="event-grid"></div>
+  </section>
+
+  <section id="housewarming">
+    <h2>Housewarming</h2>
+    <div class="event-grid"></div>
+  </section>
+
+  <script>
+    let isManager = false;
+
+    function loginManager() {
+      const password = prompt("Enter manager password:");
+      if (password === "admin123") { // You can change this password
+        isManager = true;
+        document.getElementById("uploadControls").style.display = "block";
+
+        // Show delete buttons
+        document.querySelectorAll(".card button").forEach(btn => {
+          btn.style.display = "inline-block";
+        });
+
+        alert("Manager access granted.");
+      } else {
+        alert("Incorrect password.");
+      }
+    }
+
+    function addImageCard() {
+      if (!isManager) {
+        alert("Only the manager can add images.");
+        return;
+      }
+
+      const fileInput = document.getElementById('imageInput');
+      const title = document.getElementById('eventTitle').value || "Untitled";
+      const desc = document.getElementById('eventDescription').value || "No description";
+      const category = document.getElementById('categorySelect').value;
+      const file = fileInput.files[0];
+
+      if (!file) {
+        alert("Please select an image.");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const sectionGrid = document.querySelector(`#${category} .event-grid`);
+        if (!sectionGrid) {
+          alert("Category not found.");
+          return;
+        }
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const deleteBtnStyle = isManager ? "display:inline-block;" : "display:none;";
+
+        card.innerHTML = `
+          <img src="${e.target.result}" alt="${title}">
+          <div class="card-content">
+            <h3>${title}</h3>
+            <p>${desc}</p>
+            <button style="${deleteBtnStyle}" onclick="this.closest('.card').remove()">Delete</button>
+          </div>
+        `;
+
+        sectionGrid.appendChild(card);
+
+        // Clear form
+        fileInput.value = "";
+        document.getElementById('eventTitle').value = "";
+        document.getElementById('eventDescription').value = "";
+      };
+
+      reader.readAsDataURL(file);
+    }
+  </script>
+
+</body>
+</html>

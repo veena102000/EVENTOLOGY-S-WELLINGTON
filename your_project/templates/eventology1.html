@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>3D cards</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alumni+Sans+SC:ital,wght@0,100..900;1,100..900&family=Dancing+Script:wght@400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Sevillana&display=swap"
+    rel="stylesheet">
+<style>
+    
+
+ * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #e0eafc;
+    }
+
+/* Navbar Styles */
+    /*  Navbar Styling */
+    .navbar {
+      background: linear-gradient(to right, #482964, #532e61);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 20px;
+      flex-wrap: wrap;
+      font-family: Lucida Sans Unicode;
+      font-size: larger;
+      font-weight: bold;
+      font-family: "Alumni Sans SC", sans-serif;
+    }
+
+    .navbar .logo {
+      font-size: 30px;
+
+      font-weight: bold;
+      padding: 4px 3px;
+
+      /* mix-blend-mode: darken;*/
+
+    }
+
+    .menu-toggle {
+      font-size: 26px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+   .nav-links a:hover {
+        background-color: white;
+        color: #482964;
+      }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        width: 200px;
+        background: rgba(255, 255, 255);
+        border-radius: 10px;
+        padding: 10px 0;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        z-index: 100;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        text-align: center;
+        padding: 12px 0;
+      }
+
+      .nav-links a {
+        color: #482964;
+        font-weight: bold;
+        text-decoration: none;
+        display: block;
+        transition: background 0.2s, color 0.2s;
+        border-radius: 8px;
+        margin: 0 10px;
+      }
+
+      .nav-links a:hover {
+        background-color: #482964;
+        color: white;
+      }
+    }
+
+
+
+
+body{
+
+cursor:  url("./images/cursor.png") , auto;
+display: grid;
+justify-content: left;
+align-items: left;
+height: 100%;
+width: 100%;
+background: #e0eafc;
+      font-family: "Alumni Sans SC", sans-serif;
+}
+
+.box {
+position: relative;
+width: 250px; /* Adjust as needed */
+height: 70px; /* Adjust as needed */
+padding-top: 170px;
+margin-left: 280px;/*changed this for move the circle to left*/
+transform-style: preserve-3d;
+--rotate-x: 0deg;
+--rotate-y: 0deg;
+transform: rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+transition: transform 0.3s ease;
+}
+
+
+.box span {
+position: absolute;
+width: 100%;
+height: 100%;
+transform-origin: center;
+transform-style: preserve-3d;
+transform: rotateY(calc(var(--i) * 3.8deg)) translateZ(300px) rotateY(90deg);/*this is for midle circle length*/
+}
+
+.box img {
+transition: transform 0.3s ease;
+/*border-radius: 10px;*/
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+.box span img{
+position: absolute;
+object-fit: cover;
+height: 140px;/*images sizes*/
+width: 140px;
+transition: transform 0.5s ease;
+}
+
+.box span:hover img{
+transform:translateX(-60px) scale(1,1.2);
+}
+
+
+
+
+
+
+/* Enlarged image container styling */
+#enlarged-image-container {
+position: absolute;
+right: 20px;
+top: 50%;
+transform: translateY(-50%);/*this is the right diaplayed img50*/
+width: 300px;/*right side image*/
+height: 300px;
+display: none;
+
+}
+
+
+#enlarged-image-container img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+
+/*border-radius: 15px;*/
+}
+/*for image names*/
+#image-name {
+margin-top: 0px;
+margin-bottom: 15px;
+font-size: 16px;
+color: #482964;
+text-align: center;
+}
+/*end*/
+
+@media (max-width: 480px) {/*480*/
+.box {
+    width: 100px; /* Adjust as needed 120*/
+    height: 120px; /* Adjust as needed120 */
+    margin-left: 10px; /* Adjust as needed 10*/
+}
+
+.t {
+    height: 80px; /* Adjust as needed 80*/
+    width: 100px; /* Adjust as needed 100*/
+}
+
+#enlarged-image-container {
+    width: 10px;
+    height: 10px;
+}
+}
+
+/*.clearfix:after{
+content:"";
+display: table;
+clear:both;
+}*/
+
+/*footer css starts from here*/
+.site-footer {
+/* background:linear-gradient(to right, #f7e5da,#832b00);*/
+/*background-color: #832b00;*/
+background:linear-gradient(to right, #482964,#532e61);
+color: white;
+text-align: center;
+padding: 20px 0;
+font-size: 0.9rem;
+margin-top: 290px;
+}
+
+.footer-content {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+.footer-logo img {
+width: 100px; /* Adjust size as needed */
+}
+
+
+
+.social-media a {
+margin: 0 5px;
+color: white;
+font-size: 1.4rem; /* Adjust the size of social icons */
+}
+
+.social-media a:hover {
+color: #e0eafc;
+}
+
+.legal-links {
+margin-top: 10px;
+font-size: 0.8rem;
+}
+
+.legal-links a {
+color: white;
+text-decoration: none;
+margin: 0 5px;
+}
+
+.legal-links a:hover {
+text-decoration: underline;
+}
+
+.copy-right {
+margin-top: 10px;
+color: white;
+}
+
+
+@media (max-width: 768px) {
+.contact-details {
+   flex-direction: column;
+}
+}
+
+/*you can cancel this */
+   /*fhdhfhsdfhds extras */
+   /* Dropdown container */
+   .nav-links .dropdown {
+     position: relative;
+     
+ }
+ 
+ /* Dropdown menu */
+ .dropdown-menu {
+     display: none;
+     position: absolute;
+     top: 100%;
+     left: 0;
+     background-color: #f7e5da; /* Adjust background color as needed */
+     list-style: none;
+     padding: 0;
+     margin: 0;
+     border-radius: 8px;
+     min-width: 160px; /* Adjust width as needed */
+     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional shadow for better visibility */
+     z-index: 1000;
+ }
+ 
+ /* Dropdown items */
+ .dropdown-menu li {
+     padding: 10px;
+ }
+ 
+ .dropdown-menu li a {
+     color: #482964; /* Adjust text color as needed */
+     text-decoration: none;
+     display: block;
+ }
+ 
+ /* Show dropdown on hover */
+ .dropdown:hover .dropdown-menu {
+     display: block;
+ }
+ 
+ .dropdown-menu li a:hover {
+     /*background-color: #e4d0c1; *//* Adjust hover background color as needed */
+     color: #482964;
+     
+     text-decoration: underline;
+ }
+ /*ending*/
+
+
+
+/*services*/
+/*body {
+ font-family: Arial, sans-serif;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ height: 100vh;
+ margin: 0;
+ background-color: #f0f0f0;
+}*/
+
+.gallery-section {
+text-align: center;
+margin-top: 380px;
+}
+
+.section-title {
+font-size: 36px;
+margin-bottom: 20px;
+color: #482964;
+      font-family: "Alumni Sans SC", sans-serif;
+}
+.gallery {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 20px;
+ justify-content: center;
+ margin-top: 80px;
+}
+
+.image-container {
+ position: relative;
+ width: 300px;
+ height: 200px;
+ overflow: hidden;
+    box-shadow: 10px 10px 5px #532e61;
+
+}
+
+.image {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ transition: transform 0.5s ease;
+ 
+}
+
+.overlay {
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ background-color: rgba(0, 0, 0, 0.5);
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ opacity: 0;
+ transition: opacity 0.5s ease;
+ 
+}
+
+.title {
+ color: #f7e5da;
+ font-size: 24px;
+ text-align: center;
+}
+
+.image-container:hover .image {
+ transform: scale(1.1);
+}
+
+.image-container:hover .overlay {
+ opacity: 1;
+}
+
+/*before and after transition*/
+
+* {box-sizing: border-box;}
+
+.img-comp-container {
+position: relative;
+height: 200px; /*should be the same height as the images*/
+}
+
+.img-comp-img {
+position: absolute;
+width: auto;
+height: auto;
+overflow: hidden;
+}
+
+
+*/
+.img-comp-slider {
+position: absolute;
+z-index: 9;
+cursor: ew-resize;
+/*set the appearance of the slider:*/
+width: 40px;
+height: 40px;
+background-color: #2196F3;
+opacity: 0.7;
+border-radius: 50%;
+}
+
+
+
+
+
+
+
+
+
+    .section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 30px;
+      min-height: 100vh;
+    }
+
+    .text-side {
+      flex: 1;
+      min-width: 300px;
+      max-width: 500px;
+      animation: slideUp 1s ease forwards;
+      z-index: 2;
+    }
+
+    .text-side h1 {
+      font-size: 36px;
+      color: #482964;
+      margin-bottom: 20px;
+    }
+
+    .text-side p {
+      font-size: 18px;
+      color: #532e61;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .text-side button {
+      background: #482964;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s ease;
+            font-family: "Alumni Sans SC", sans-serif;
+    }
+
+    .text-side button:hover {
+      background: white;
+      color: #482964;
+    }
+
+    .video-side {
+      flex: 1;
+      min-width: 600px;
+      max-width: 600px;
+      height: 400px;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(238, 237, 240, 0.1);
+    }
+
+    .video-side video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .section {
+        flex-direction: column;
+        text-align: center;
+      }
+      .video-side {
+        height: 300px;
+        margin-top: 30px;
+      }
+    }
+     #topBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #6a11cb;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 999;
+  transition: opacity 0.3s, transform 0.3s;
+ padding: 12px 16px;
+  }
+#topBtn:hover {
+  background-color: #714c9d;
+  transform: scale(1.1);
+}
+    
+</style>
+    </head>
+
+    <body>
+ 
+  <!-- ✅ Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="/uploads/eventology new.png" alt="Eventology Logo"
+        style="height: 70px; vertical-align: middle; margin-right: 10px;" />
+
+    </div>
+    <div class="menu-toggle" id="menuToggle">☰</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="eventology1.html">HOME</a></li>
+      <li><a href="events.html">EVENTS</a></li>
+      <li><a href="hire.html">HIRE</a></li>
+      <li><a href="aboutus.html">ABOUT US</a></li>
+      <li><a href="email.html">CONTACT-US</a></li>
+    </ul>
+  </nav>
+        
+        <div class ="box" id="box">
+            <span style="--i:1"><img class="t" src="/your_project/static/dec1.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:2"><img class="t" src="/your_project/static/5th birthday-2.webp"  alt="Image 2" data-name="Image 2 Name"/></span>
+            <span style="--i:3"><img class="t" src="/your_project/static/5th birthday.webp"  alt="Image 3" data-name="Image 3 Name"/></span>
+            <span style="--i:4"><img class="t" src="/your_project/static/5thbrdy-3.webp"  alt="Image 4" data-name="Image 4 Name"/></span>
+            <span style="--i:5"><img class="t" src="/your_project/static/baby shower-1.webp"  alt="Image 1" data-name="Image 5 Name"/></span>
+            <span style="--i:6"><img class="t" src="/your_project/static/birthday-5.webp"  alt="Image 1" data-name="Image 6 Name"/></span>
+            <span style="--i:7"><img class="t" src="/your_project/static/birthday.webp"  alt="Image 1" data-name="Image 7 Name"/></span>
+            <span style="--i:8"><img class="t" src="/your_project/static/brtdy-2.webp"  alt="Image 1" data-name="Image 8 Name"/></span>
+            <span style="--i:9"><img class="t" src="/your_project/static/brthday-4.webp"  alt="Image 1" data-name="Image 9 Name"/></span>
+            <span style="--i:10"><img class="t" src="/your_project/static/centerpiece.webp"  alt="Image 1" data-name="Image 10 Name"/></span>
+            <span style="--i:11"><img class="t" src="/your_project/static/chairs.webp"  alt="Image 1" data-name="Image 11 Name"/></span>
+            <span style="--i:12"><img class="t" src="/your_project/static/dec1.jpg"  alt="Image 1" data-name="Image 12 Name"/></span>
+            <span style="--i:13"><img class="t" src="/your_project/static/dec3.jpg"  alt="Image 1" data-name="Image 13 Name"/></span>
+            <span style="--i:14"><img class="t" src="/your_project/static/dec4.jpg"  alt="Image 1" data-name="Image 14 Name"/></span>
+            <span style="--i:15"><img class="t" src="/your_project/static/dec2.jpg"  alt="Image 1" data-name="Image 15 Name"/></span>
+            <span style="--i:16"><img class="t" src="/your_project/static/jungle.webp  alt="Image 1" data-name="Image 16 Name"/></span>
+            <span style="--i:17"><img class="t" src="/uploads/1stb.webp"  alt="Image 1" data-name="Image 17 Name"/></span>
+            <span style="--i:18"><img class="t" src="/uploads/5th_birthday-2.webp"  alt="Image 1" data-name="Image 18 Name"/></span>
+            <span style="--i:19"><img class="t" src="/uploads/background2.jpg"  alt="Image 1" data-name="Image 19 Name"/></span>
+            <span style="--i:20"><img class="t" src="/uploads/brdy.webp"  alt="Image 1" data-name="Image 20 Name"/></span>
+            <span style="--i:21"><img class="t" src="/uploads/img6.webp"  alt="Image 1" data-name="Image 21 Name"/></span>
+            <span style="--i:22"><img class="t" src="/uploads/img1.webp"  alt="Image 1" data-name="Image 22 Name"/></span>
+            <span style="--i:23"><img class="t" src="/uploads/img3.webp"  alt="Image 1" data-name="Image 21 Name"/></span>
+            <span style="--i:24"><img class="t" src="/uploads/img2.webp"  alt="Image 1" data-name="Image 21 Name"/></span>
+            <span style="--i:25"><img class="t" src="/uploads/img4.webp"  alt="Image 1" data-name="Image 21 Name"/></span>
+            <span style="--i:26"><img class="t" src="/uploads/img5.webp"  alt="Image 1" data-name="Image 21 Name"/></span>
+            <span style="--i:27"><img class="t" src="/uploads/background2.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:28"><img class="t" src="/uploads/jungle.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:29"><img class="t" src="/uploads/baby_shower-1.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:30"><img class="t" src="/uploads/stage.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:31"><img class="t" src="/uploads/wlcm_brd.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:32"><img class="t" src="/uploads/5th_birthday-2.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:33"><img class="t" src="/uploads/baby_shower-1.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:34"><img class="t" src="/uploads/5.jpeg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:35"><img class="t" src="/uploads/1stb.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:36"><img class="t" src="/uploads/5g.png"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:37"><img class="t" src="/uploads/5th_birthday.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:38"><img class="t" src="/uploads/jungle.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:39"><img class="t" src="/uploads/background.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:40"><img class="t" src="/uploads/background2.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:41"><img class="t" src="/uploads/bg5.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:42"><img class="t" src="/uploads/bg5.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:43"><img class="t" src="/uploads/background.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:44"><img class="t" src="/uploads/background.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:45"><img class="t" src="/uploads/baby_shower-1.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:46"><img class="t" src="/uploads/centerpiece.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:47"><img class="t" src="/uploads/bg5.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:48"><img class="t" src="/uploads/bg6.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:49"><img class="t" src="/uploads/bg7.avif"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:50"><img class="t" src="/uploads/bg8.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:51"><img class="t" src="/uploads/birthday-5.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:52"><img class="t" src="/uploads/birthday.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:53"><img class="t" src="/uploads/birthday.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:54"><img class="t" src="/uploads/brthday-4.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:55"><img class="t" src="/uploads/img1.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:56"><img class="t" src="/uploads/img2.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:57"><img class="t" src="/uploads/img3.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:58"><img class="t" src="/uploads/img4.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:59"><img class="t" src="/uploads/img4.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:60"><img class="t" src="/uploads/img5.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:61"><img class="t" src="/uploads/img6.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:62"><img class="t" src="/uploads/jungle.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:63"><img class="t" src="/uploads/marriage.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:64"><img class="t" src="/uploads/stage.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:65"><img class="t" src="/uploads/wlcm_brd.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:66"><img class="t" src="/uploads/background2.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:67"><img class="t" src="/uploads/background3.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:68"><img class="t" src="/uploads/brdy.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:69"><img class="t" src="/uploads/brdy1.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:70"><img class="t" src="/uploads/brdy3.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:71"><img class="t" src="/uploads/brdy4.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:72"><img class="t" src="/uploads/brdy5.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:73"><img class="t" src="/uploads/brdy6.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:74"><img class="t" src="/uploads/brdy7.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:75"><img class="t" src="/uploads/brdy9.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:76"><img class="t" src="/uploads/brdy8.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:77"><img class="t" src="/uploads/background.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:78"><img class="t" src="/uploads/cp1.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:79"><img class="t" src="/uploads/brdy4.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:80"><img class="t" src="/uploads/bg7.avif"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:81"><img class="t" src="/uploads/brdy1.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:82"><img class="t" src="/uploads/brdy5.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:83"><img class="t" src="/uploads/brdy8.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:84"><img class="t" src="/uploads/img5.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:85"><img class="t" src="/uploads/eventology new.png"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:86"><img class="t" src="/uploads/cp2.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:87"><img class="t" src="/uploads/brdy.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:88"><img class="t" src="/uploads/brdy8.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:89"><img class="t" src="/uploads/brdy1.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:90"><img class="t" src="/uploads/brdy4.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:91"><img class="t" src="/uploads/bg6.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:92"><img class="t" src="/uploads/centerpiece.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:93"><img class="t" src="/uploads/brdy5.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:94"><img class="t" src="/uploads/brdy5.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:95"><img class="t" src="/uploads/brdy7.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:96"><img class="t" src="/uploads/brdy9.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:97"><img class="t" src="/uploads/brdy10.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:98"><img class="t" src="/uploads/bg5.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:99"><img class="t" src="/uploads/cp2.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:100"><img class="t" src="/your_project/static/wlcm brd.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:101"><img class="t" src="/your_project/static/wlcm brd-2.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:102"><img class="t" src="/your_project/static/stage.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:103"><img class="t" src="/your_project/static/marriage.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:104"><img class="t" src="/your_project/static/jungle.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:105"><img class="t" src="/your_project/static/dec4.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:106"><img class="t" src="/your_project/static/dec3.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:107"><img class="t" src="/your_project/static/dec2.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:108"><img class="t" src="/your_project/static/dec1.jpg"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:109"><img class="t" src="/your_project/static/chairs.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+            <span style="--i:110"><img class="t" src="/your_project/static/centerpiece.webp"  alt="Image 1" data-name="Image 1 Name"/></span>
+        </div>
+       
+        <div id="enlarged-image-container">
+            <div id="image-name"></div><!--for image names-->
+            <img id="enlarged-image" src="" alt="Enlarged Image">
+        </div>
+
+      <!--services-->
+      
+      <div class="gallery-section">
+        <h1 class="section-title">OUR SERVICES</h1>
+      <div class="gallery">
+        <div class="image-container">
+            <img src="/uploads/5th_birthday.webp" alt="Image 1" class="image">
+            <div class="overlay">
+                <h2 class="title">Birthday Decors</h2>
+            </div>
+        </div>
+        <div class="image-container">
+            <img src="/uploads/marriage.webp" alt="Image 2" class="image">
+            <div class="overlay">
+                <h2 class="title">Wedding Decors</h2>
+            </div>
+        </div>
+        <div class="image-container">
+            <img src="/uploads/5th_birthday.webp" alt="Image 3" class="image">
+            <div class="overlay">
+                <h2 class="title">Gender Reveal</h2>
+            </div>
+        </div>
+        <div class="image-container">
+            <img src="/uploads/baby_shower-1.webp" alt="Image 4" class="image">
+            <div class="overlay">
+                <h2 class="title">Baby Shower</h2>
+            </div>
+        </div>
+        <div class="image-container">
+            <img src="/uploads/stage.webp" alt="Image 5" class="image">
+            <div class="overlay">
+                <h2 class="title">Proposals</h2>
+            </div>
+        </div>
+        <div class="image-container">
+            <img src="/uploads/wlcm_brd.webp" alt="Image 6" class="image">
+            <div class="overlay">
+                <h2 class="title">Any Type of Events</h2>
+            </div>
+        </div>
+    </div>
+</div> 
+
+
+
+
+
+<div class="section">
+  <div class="text-side">
+    <h1>Bring Your Vision to Life</h1>
+    <p>"We design unforgettable events with creativity and care. Let's turn your moments into magic."</p>
+    <button>Get in Touch</button>
+  </div>
+  <div class="video-side">
+    <video autoplay muted loop>
+      <source src="/uploads/shoot.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+  </div>
+</div>
+
+  
+
+       
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="#"><img src="/uploads/eventology new.png" alt="Logo"></a>
+                </div>
+               
+                <div class="social-media">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.youtube.com/@boggulaveena1615"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <div class="legal-links">
+                    <a href="#">Privacy Policy</a> |
+                    <a href="#">Terms and Conditions</a> |
+                    <a href="#">Cookie Policy</a>
+                </div>
+                <div class="copy-right">
+                    © 2024 EVENTOLOGY'S WELLINGTON. All rights reserved.
+                </div>
+            </div>
+        </footer>
+        
+    <button id="topBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">&#8679;</button>
+
+
+<script>
+    /*above js code is without names ,below one is with code*/
+
+const box = document.getElementById('box');
+const enlargedImageContainer = document.getElementById('enlarged-image-container');
+const enlargedImage = document.getElementById('enlarged-image');
+const imageName = document.getElementById('image-name'); // Added for displaying the image name
+let isDragging = false;
+let startX, startY, startRotationX, startRotationY;
+let lastMoveTime = 0;
+
+// Debounce function to limit the rate of execution
+function debounce(fn, delay) {
+    return function(...args) {
+        const now = Date.now();
+        if (now - lastMoveTime > delay) {
+            fn(...args);
+            lastMoveTime = now;
+        }
+    };
+}
+
+// Handle rotation on mouse/touch events
+function handleMove(e) {
+    if (isDragging) {
+        const clientX = e.clientX || e.touches[0].clientX;
+        const clientY = e.clientY || e.touches[0].clientY;
+        const deltaX = clientX - startX;
+        const deltaY = clientY - startY;
+        const rotationX = startRotationX - deltaY / 2;
+        const rotationY = startRotationY + deltaX / 2;
+        box.style.setProperty('--rotate-x', rotationX + 'deg');
+        box.style.setProperty('--rotate-y', rotationY + 'deg');
+        box.style.transform = `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
+    }
+}
+
+// Mouse down/touch start event for initiating drag
+function startDrag(e) {
+    isDragging = true;
+    startX = e.clientX || e.touches[0].clientX;
+    startY = e.clientY || e.touches[0].clientY;
+    startRotationX = parseFloat(getComputedStyle(box).getPropertyValue('--rotate-x')) || 0;
+    startRotationY = parseFloat(getComputedStyle(box).getPropertyValue('--rotate-y')) || 0;
+}
+
+// Mouse up/touch end event to stop drag
+function stopDrag() {
+    isDragging = false;
+}
+
+// Event delegation for hover effect on images
+function handleHover(e) {
+    const span = e.target.closest('span');
+    if (span) {
+        const img = span.querySelector('img');
+        const name = img.getAttribute('data-name') || 'No Name'; // Get image name from data-name attribute
+        if (img) {
+            enlargedImage.src = img.src;  // Set the enlarged image source to the hovered image source
+            imageName.textContent = name;  // Set the image name
+            enlargedImageContainer.style.display = 'block';  // Show the enlarged image container
+            box.style.animationPlayState = 'paused';  // Pause the rotation when hovered
+        }
+    }
+}
+
+// Mouse out/touch leave event for ending hover effect
+function handleMouseOut(e) {
+    const span = e.target.closest('span');
+    if (span) {
+        enlargedImageContainer.style.display = 'none';  // Hide the enlarged image container
+        box.style.animationPlayState = 'running';  // Resume the rotation when mouse leaves
+    }
+}
+
+// Adding event listeners for mouse and touch events
+box.addEventListener('mousedown', startDrag);
+box.addEventListener('touchstart', startDrag);
+
+document.addEventListener('mousemove', debounce(handleMove, 10));
+document.addEventListener('touchmove', debounce(handleMove, 10));
+
+document.addEventListener('mouseup', stopDrag);
+document.addEventListener('touchend', stopDrag);
+
+box.addEventListener('mouseover', handleHover);
+box.addEventListener('mouseout', handleMouseOut);
+//footer
+document.addEventListener('DOMContentLoaded', function () {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    //menuToggle.onclick = function () {
+    
+  menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+});
+//javascript for python
+const formData = {
+    name: document.getElementById('name').value,
+    event_type: document.getElementById('event_type').value,
+    event_time: document.getElementById('event_time').value,
+};
+
+fetch('http://127.0.0.1:5000/contact', {
+    method: 'POST',
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(formData),
+    //md headers: { 'Content-Type': 'application/json' },
+   //md body: JSON.stringify(formData),
+   //body:new FormData(document.getElementById('contactForm'))
+})
+const fromData=new FormData(document.getElementById("contactForm"));
+fetch("http://127.0.0.1:5000/send_email",{
+    method:"Post",
+    body:formData,
+})
+.then(response => response.json())
+//md .then(data => alert(data.message))
+.then(data=> console.log(data))
+.catch(error => console.error('Error:', error));
+//ending of python code and starting cide
+document.getElementById("contactForm").addEventListener("submit", async function(event) {
+    event.preventDefault(); // Prevent page reload
+
+    document.addEventListener("DOMContentLoaded",function(){
+        document.getElementById("contactForm").addEventListenert("submit", async function(event){
+
+        });
+    })
+    // Collect form data
+    const formData = new FormData(event.target);
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+        // Send data to Flask backend
+        const response = await fetch("http://127.0.0.1:5000/send_email", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+        });
+
+        // Handle response
+        const result = await response.json();
+        alert(result.message);  // Show success/error response
+
+        // Reset the form after submission
+        event.target.reset();
+
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Failed to send the email. Please try again.");
+    }
+});
+  const topBtn = document.getElementById("topBtn");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 10) {
+      topBtn.style.display = "block";
+    } else {
+      topBtn.style.display = "none";
+    }
+  });
+
+
+</script>
+   
+
+    </body>
+</html>
+
